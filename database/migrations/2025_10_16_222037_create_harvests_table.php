@@ -1,0 +1,33 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('harvests', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('culture_id')->constrained('crops')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->float('quantite')->nullable();
+            $table->string('observation')->default('kg');
+            $table->timestamp('date_recolte')->nullable();
+            $table->text('qualite')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('harvests');
+    }
+};
